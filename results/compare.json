@@ -1,0 +1,185 @@
+{
+ "local_model": "qwen3.5:4b",
+ "scenarios": {
+  "cloud_only": [
+   {
+    "id": "summarize",
+    "route": "cloud",
+    "escalated": false,
+    "wall": 8.775,
+    "prompt_tokens": 29373,
+    "completion_tokens": 328,
+    "cost_usd": 0.00432783,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "sentiment",
+    "route": "cloud",
+    "escalated": false,
+    "wall": 5.938,
+    "prompt_tokens": 29102,
+    "completion_tokens": 5,
+    "cost_usd": 0.00375265,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "extract_json",
+    "route": "cloud",
+    "escalated": false,
+    "wall": 5.93,
+    "prompt_tokens": 29101,
+    "completion_tokens": 31,
+    "cost_usd": 0.0037654500000000005,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "code_palindrome",
+    "route": "cloud",
+    "escalated": false,
+    "wall": 5.996,
+    "prompt_tokens": 29104,
+    "completion_tokens": 68,
+    "cost_usd": 0.0037845500000000002,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "commit_msg",
+    "route": "cloud",
+    "escalated": false,
+    "wall": 6.628,
+    "prompt_tokens": 29179,
+    "completion_tokens": 21,
+    "cost_usd": 0.0037760500000000004,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "translate",
+    "route": "cloud",
+    "escalated": false,
+    "wall": 6.328,
+    "prompt_tokens": 29087,
+    "completion_tokens": 26,
+    "cost_usd": 0.0037601500000000007,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "regex",
+    "route": "cloud",
+    "escalated": false,
+    "wall": 7.005,
+    "prompt_tokens": 29108,
+    "completion_tokens": 253,
+    "cost_usd": 0.0038778500000000004,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "hard_bug",
+    "route": "cloud",
+    "escalated": false,
+    "wall": 7.83,
+    "prompt_tokens": 29140,
+    "completion_tokens": 448,
+    "cost_usd": 0.00398175,
+    "ok": true,
+    "error": null
+   }
+  ],
+  "hybrid": [
+   {
+    "id": "summarize",
+    "route": "local",
+    "escalated": false,
+    "wall": 1.888,
+    "prompt_tokens": 208,
+    "completion_tokens": 70,
+    "cost_usd": 0.0,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "sentiment",
+    "route": "local",
+    "escalated": false,
+    "wall": 0.968,
+    "prompt_tokens": 51,
+    "completion_tokens": 2,
+    "cost_usd": 0.0,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "extract_json",
+    "route": "local",
+    "escalated": false,
+    "wall": 1.318,
+    "prompt_tokens": 48,
+    "completion_tokens": 22,
+    "cost_usd": 0.0,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "code_palindrome",
+    "route": "local",
+    "escalated": false,
+    "wall": 1.479,
+    "prompt_tokens": 50,
+    "completion_tokens": 39,
+    "cost_usd": 0.0,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "commit_msg",
+    "route": "local",
+    "escalated": false,
+    "wall": 1.258,
+    "prompt_tokens": 107,
+    "completion_tokens": 14,
+    "cost_usd": 0.0,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "translate",
+    "route": "local",
+    "escalated": false,
+    "wall": 1.168,
+    "prompt_tokens": 39,
+    "completion_tokens": 15,
+    "cost_usd": 0.0,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "regex",
+    "route": "local",
+    "escalated": false,
+    "wall": 1.06,
+    "prompt_tokens": 57,
+    "completion_tokens": 11,
+    "cost_usd": 0.0,
+    "ok": true,
+    "error": null
+   },
+   {
+    "id": "hard_bug",
+    "route": "local",
+    "escalated": false,
+    "wall": 4.464,
+    "prompt_tokens": 89,
+    "completion_tokens": 243,
+    "cost_usd": 0.0,
+    "ok": true,
+    "error": null
+   }
+  ]
+ }
+}

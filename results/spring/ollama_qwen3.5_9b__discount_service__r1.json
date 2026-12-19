@@ -1,0 +1,39 @@
+{
+ "cand": "ollama_qwen3.5_9b",
+ "task": "discount_service",
+ "difficulty": 1,
+ "run": 1,
+ "gen": {
+  "wall": 37.66252064704895,
+  "in_tokens": 494,
+  "out_tokens": 711,
+  "tok_s": 19.5,
+  "cache_read": 0,
+  "cache_create": 0,
+  "cost_usd": 0.0,
+  "load_s": 0.596422662
+ },
+ "n_files": 1,
+ "eval": {
+  "compiled": true,
+  "tests_run": 18,
+  "tests_failed": 0,
+  "passed": true,
+  "score": 1.0,
+  "seconds": 8.8,
+  "log_tail": "",
+  "error_kind": "none"
+ },
+ "response": "```java\n// File: src/main/java/com/example/demo/service/DiscountService.java\npackage com.example.demo.service;\n\nimport jakarta.validation.constraints.NotNull;\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\n\npublic class DiscountService {\n\n    private static final BigDecimal TEN_PERCENT = new BigDecimal(\"0.1\");\n    private static final BigDecimal FIFTEEN_PERCENT = new BigDecimal(\"0.15\");\n    private static final BigDecimal FIVE_PERCENT = new BigDecimal(\"0.05\");\n    private static final BigDecimal TWENTY_FLAT = new BigDecimal(\"20.00\");\n\n    public BigDecimal calculateTotal(BigDecimal subtotal, String couponCode) {\n        // Rule 1: Validate subtotal\n        if (subtotal == null || subtotal.compareTo(BigDecimal.ZERO) < 0) {\n            throw new IllegalArgumentException(\"Subtotal must be a positive number.\");\n        }\n\n        // Determine tier discount based on original subtotal\n        BigDecimal currentAmount = subtotal;\n        \n        if (currentAmount.compareTo(new BigDecimal(\"1000\")) >= 0) {\n            currentAmount = currentAmount.multiply(BigDecimal.ONE.subtract(FIFTEEN_PERCENT));\n        } else if (currentAmount.compareTo(new BigDecimal(\"500\")) >= 0) {\n            currentAmount = currentAmount.multiply(BigDecimal.ONE.subtract(TEN_PERCENT));\n        } else if (currentAmount.compareTo(new BigDecimal(\"100\")) >= 0) {\n            currentAmount = currentAmount.multiply(BigDecimal.ONE.subtract(FIVE_PERCENT));\n        }\n\n        // Rule 2: Handle coupon code\n        String trimmedCode = null;\n        if (couponCode != null && !couponCode.isBlank()) {\n            trimmedCode = couponCode.trim();\n            \n            switch (trimmedCode.toUpperCase()) {\n                case \"SAVE10\" -> currentAmount = currentAmount.multiply(BigDecimal.ONE.subtract(TEN_PERCENT));\n                case \"FLAT20\" -> currentAmount = currentAmount.subtract(TWENTY_FLAT);\n                    // Rule 4: Never go below zero for FLAT20 handled next implicitly by max(0, amount) logic if needed, \n                    // but subtraction is safe. We ensure non-negative result explicitly before rounding.\n                case \"FREESHIP\" -> { /* No effect on amount */ }\n                default -> throw new IllegalArgumentException(\"Invalid coupon code: \" + trimmedCode);\n            }\n\n            // Ensure FLAT20 doesn't go below zero (Rule 4)\n            if (\"FLAT20\".equals(trimmedCode.toUpperCase())) {\n                 currentAmount = currentAmount.max(BigDecimal.ZERO);\n            }\n        } else {\n             // If coupon is null or blank, we just keep the tier discounted amount.\n             // However, strictly following Rule 4 \"Coupon applied AFTER...\", if no coupon exists, \n             // we don't apply any further logic other than what was done in step 3.\n             // The currentAmount holds the result of Step 3 correctly here.\n        }\n\n        // Ensure final amount is not negative before rounding (safety check)\n        if (currentAmount.compareTo(BigDecimal.ZERO) < 0) {\n            currentAmount = BigDecimal.ZERO;\n        }\n\n        // Rule 5: Round to exactly 2 decimal places using HALF_UP\n        return currentAmount.setScale(2, RoundingMode.HALF_UP);\n    }\n}\n```",
+ "n_files_v2": 1,
+ "eval_v2": {
+  "compiled": true,
+  "tests_run": 18,
+  "tests_failed": 0,
+  "passed": true,
+  "score": 1.0,
+  "seconds": 8.8,
+  "log_tail": "",
+  "error_kind": "none"
+ }
+}

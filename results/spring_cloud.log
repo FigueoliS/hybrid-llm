@@ -1,0 +1,14 @@
+claude_haiku                 discount_service       gen=  14.2s out= 2263 none     score=1.00
+claude_haiku                 book_crud              gen=  19.8s out= 4041 none     score=1.00
+claude_haiku                 validation_advice      gen=  11.5s out= 1428 none     score=1.00
+claude_haiku                 bugfix_orders          gen=  22.2s out= 4086 none     score=1.00
+claude_haiku                 jpa_queries            gen=   9.9s out= 1974 none     score=1.00
+claude_haiku                 order_state_machine    gen=  40.7s out=10308 none     score=1.00
+claude_haiku                 inventory_concurrency  gen=  48.7s out=11534 none     score=1.00
+claude_sonnet                discount_service       gen=  10.1s out= 1235 none     score=1.00
+claude_sonnet                book_crud              gen=  13.2s out= 1826 none     score=1.00
+claude_sonnet                validation_advice      gen=   9.8s out= 1205 none     score=1.00
+claude_sonnet                bugfix_orders          gen=   9.1s out= 1022 none     score=1.00
+claude_sonnet                jpa_queries            gen=   8.0s out=  821 none     score=1.00
+claude_sonnet                order_state_machine    gen=  22.5s out= 4000 none     score=1.00
+claude_sonnet                inventory_concurrency  gen=  16.8s out= 2649 none     score=1.00

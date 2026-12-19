@@ -1,0 +1,49 @@
+{
+ "cand": "ollama_qwen3.5_9b",
+ "task": "validation_advice",
+ "difficulty": 2,
+ "run": 1,
+ "gen": {
+  "wall": 29.9599506855011,
+  "in_tokens": 782,
+  "out_tokens": 586,
+  "tok_s": 20.8,
+  "cache_read": 0,
+  "cache_create": 0,
+  "cost_usd": 0.0,
+  "load_s": 0.705397035
+ },
+ "n_files": 0,
+ "eval": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0,
+  "seconds": 0,
+  "log_tail": "",
+  "error_kind": "no_files"
+ },
+ "response": "```java\npackage com.example.demo.dto;\n\nimport jakarta.validation.Email;\nimport jakarta.validation.constraints.Min;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.NotNull;\n\npublic record UserRequest(\n    @NotBlank(message = \"name must not be blank\") String name,\n    @Email(message = \"email must be valid\") @NotBlank(message = \"email must not be blank\") String email,\n    @NotNull(message = \"age is required\") @Min(value = 18, message = \"age must be at least 18\") Integer age\n) {}\n```\n\n```java\npackage com.example.demo.exception;\n\npublic class NotFoundException extends RuntimeException {\n    public NotFoundException(String message) {\n        super(message);\n    }\n}\n```\n\n```java\npackage com.example.demo.web;\n\nimport jakarta.validation.ConstraintViolationException;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.ui.ModelMap;\nimport org.springframework.util.MultiValueMap;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n\n    @ExceptionHandler(MethodArgumentNotValidException.class)\n    public ResponseEntity<ModelMap> handleValidationExceptions(MethodArgumentNotValidException ex) {\n        ModelMap model = new ModelMap();\n        MultiValueMap<String, String> errors = new org.springframework.util.LinkedMultiValueMap<>();\n        \n        for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {\n            if (!errors.containsKey(fieldError.getField())) {\n                errors.add(fieldError.getField(), fieldError.getDefaultMessage());\n            } else {\n                // If multiple violations exist, we just keep the first one as per requirement \"any one of them\"\n                String existing = errors.getFirst(fieldError.getField());\n                if (existing == null || !existing.equals(fieldError.getDefaultMessage())) {\n                    errors.replace(fieldError.getField(), fieldError.getDefaultMessage());\n                }\n            }\n        }\n\n        model.put(\"status\", 400);\n        model.put(\"error\", \"Validation Failed\");\n        model.putAll(errors.asMap()); // Convert MultiValueMap to Map for JSON serialization\n        \n        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(model);\n    }\n\n    @ExceptionHandler(NotFoundException.class)\n    public ResponseEntity<ModelMap> handleNotFound(NotFoundException ex) {\n        ModelMap model = new ModelMap();\n        model.put(\"status\", 404);\n        model.put(\"error\", \"Not Found\");\n        model.put(\"message\", ex.getMessage());\n\n        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(model);\n    }\n}\n```",
+ "n_files_v2": 3,
+ "eval_strict": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0,
+  "seconds": 0,
+  "log_tail": "",
+  "error_kind": "no_files"
+ },
+ "eval_v2": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 6.26,
+  "log_tail": "[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/dto/UserRequest.java:[3,26] cannot find symbol\n  symbol:   class Email\n  location: package jakarta.validation\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[41,52] cannot find symbol\n  symbol:   class NotFoundException\n  location: class com.example.demo.web.GlobalExceptionHandler\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/dto/UserRequest.java:[10,6] cannot find symbol\n  symbol:   class Email\n  location: class com.example.demo.dto.UserRequest\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[40,23] cannot find symbol\n  symbol:   class NotFoundException\n  location: class com.example.demo.web.GlobalExceptionHandler\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[28,87] incompatible types: java.lang.String cannot be converted to java.util.List<java.lang.String>\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[35,28] cannot find symbol\n  symbol:   method asMap()\n  location: variable errors of type org.springframework.util.MultiValueMap<java.lang.String,java.lang.String>\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project demo: Compilation failure: Compilation failure: \n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/dto/UserRequest.java:[3,26] cannot find symbol\n[ERROR]   symbol:   class Email\n[ERROR]   location: package jakarta.validation\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[41,52] cannot find symbol\n[ERROR]   symbol:   class NotFoundException\n[ERROR]   location: class com.example.demo.web.GlobalExceptionHandler\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/dto/UserRequest.java:[10,6] cannot find symbol\n[ERROR]   symbol:   class Email\n[ERROR]   location: class com.example.demo.dto.UserRequest\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[40,23] cannot find symbol\n[ERROR]   symbol:   class NotFoundException\n[ERROR]   location: class com.example.demo.web.GlobalExceptionHandler\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[28,87] incompatible types: java.lang.String cannot be converted to java.util.List<java.lang.String>\n[ERROR] /tmp/springeval_tr72q0cc/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[35,28] cannot find symbol\n[ERROR]   symbol:   method asMap()\n[ERROR]   location: variable errors of type org.springframework.util.MultiValueMap<java.lang.String,java.lang.String>\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "policy": "ctx_t04_s2",
+ "task": "discount_service",
+ "difficulty": 1,
+ "resolved_at": "L1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 21.2,
+ "claude_in": 0,
+ "claude_out": 0,
+ "cost_usd": 0.0,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "ok",
+   "gen_s": 9.3,
+   "build_s": 11.9,
+   "in": 492,
+   "out": 409,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

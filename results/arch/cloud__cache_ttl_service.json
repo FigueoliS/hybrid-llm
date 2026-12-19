@@ -1,0 +1,44 @@
+{
+ "policy": "cloud",
+ "task": "cache_ttl_service",
+ "difficulty": 5,
+ "resolved_at": "C2",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 69.6,
+ "claude_in": 21927,
+ "claude_out": 12523,
+ "cost_usd": 0.143,
+ "stages": [
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "compile",
+   "gen_s": 36.3,
+   "build_s": 4.2,
+   "in": 2,
+   "out": 9014,
+   "cache_read": 10895,
+   "cost_usd": 0.009487349999999999,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "C2",
+   "kind": "claude:sonnet",
+   "reason": "ok",
+   "gen_s": 22.2,
+   "build_s": 7.0,
+   "in": 2,
+   "out": 3509,
+   "cache_read": 11028,
+   "cost_usd": 0.13353679999999998,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

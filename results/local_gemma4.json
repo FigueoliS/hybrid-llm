@@ -1,0 +1,10 @@
+{
+ "started": "2026-12-18 11:20:14",
+ "runs": 2,
+ "models": {
+  "gemma4:e4b": {
+   "results": [],
+   "error": "warmup: HTTP Error 500: Internal Server Error"
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "cand": "ollama_qwen3_8b",
+ "task": "validation_advice",
+ "difficulty": 2,
+ "run": 1,
+ "gen": {
+  "wall": 12.907681941986084,
+  "in_tokens": 752,
+  "out_tokens": 548,
+  "tok_s": 47.5,
+  "cache_read": 0,
+  "cache_create": 0,
+  "cost_usd": 0.0,
+  "load_s": 0.618870448
+ },
+ "n_files": 0,
+ "eval": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0,
+  "seconds": 0,
+  "log_tail": "",
+  "error_kind": "no_files"
+ },
+ "response": "// File: src/main/java/com/example/demo/dto/UserRequest.java\n```java\npackage com.example.demo.dto;\n\nimport jakarta.validation.constraints.*;\n\npublic record UserRequest(String name, String email, Integer age) {\n    @NotBlank(message = \"name must not be blank\")\n    public String name() {\n        return this.name;\n    }\n\n    @NotBlank(message = \"email must not be blank\")\n    @Email(message = \"email must be valid\")\n    public String email() {\n        return this.email;\n    }\n\n    @NotNull(message = \"age is required\")\n    @Min(value = 18, message = \"age must be at least 18\")\n    public Integer age() {\n        return this.age;\n    }\n}\n```\n\n// File: src/main/java/com/example/demo/exception/NotFoundException.java\n```java\npackage com.example.demo.exception;\n\npublic class NotFoundException extends RuntimeException {\n    public NotFoundException(String message) {\n        super(message);\n    }\n}\n```\n\n// File: src/main/java/com/example/demo/web/GlobalExceptionHandler.java\n```java\npackage com.example.demo.web;\n\nimport com.example.demo.dto.UserRequest;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.validation.BindingResult;\nimport org.springframework.validation.FieldError;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n\n    @ExceptionHandler(MethodArgumentNotValidException.class)\n    public ResponseEntity<Map<String, Object>> handleValidationExceptions(MethodArgumentNotValidException ex) {\n        BindingResult bindingResult = ex.getBindingResult();\n        Map<String, Object> response = new HashMap<>();\n        response.put(\"status\", HttpStatus.BAD_REQUEST.value());\n        response.put(\"error\", \"Validation Failed\");\n        response.put(\"errors\", getErrors(bindingResult));\n        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);\n    }\n\n    @ExceptionHandler(NotFoundException.class)\n    public ResponseEntity<Map<String, Object>> handleNotFoundException(NotFoundException ex) {\n        Map<String, Object> response = new HashMap<>();\n        response.put(\"status\", HttpStatus.NOT_FOUND.value());\n        response.put(\"error\", \"Not Found\");\n        response.put(\"message\", ex.getMessage());\n        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);\n    }\n\n    private Map<String, String> getErrors(BindingResult bindingResult) {\n        Map<String, String> errors = new HashMap<>();\n        for (FieldError error : bindingResult.getFieldErrors()) {\n            String fieldName = error.getField();\n            String errorMessage = error.getDefaultMessage();\n            errors.put(fieldName, errorMessage);\n        }\n        return errors;\n    }\n}\n```",
+ "n_files_v2": 3,
+ "eval_strict": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0,
+  "seconds": 0,
+  "log_tail": "",
+  "error_kind": "no_files"
+ },
+ "eval_v2": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 6.39,
+  "log_tail": "[ERROR] COMPILATION ERROR : \n[ERROR] /tmp/springeval_i0nbfs1k/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[29,72] cannot find symbol\n  symbol:   class NotFoundException\n  location: class com.example.demo.web.GlobalExceptionHandler\n[ERROR] /tmp/springeval_i0nbfs1k/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[28,23] cannot find symbol\n  symbol:   class NotFoundException\n  location: class com.example.demo.web.GlobalExceptionHandler\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project demo: Compilation failure: Compilation failure: \n[ERROR] /tmp/springeval_i0nbfs1k/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[29,72] cannot find symbol\n[ERROR]   symbol:   class NotFoundException\n[ERROR]   location: class com.example.demo.web.GlobalExceptionHandler\n[ERROR] /tmp/springeval_i0nbfs1k/p/src/main/java/com/example/demo/web/GlobalExceptionHandler.java:[28,23] cannot find symbol\n[ERROR]   symbol:   class NotFoundException\n[ERROR]   location: class com.example.demo.web.GlobalExceptionHandler\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ }
+}

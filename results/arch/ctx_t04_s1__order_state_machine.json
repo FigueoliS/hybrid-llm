@@ -1,0 +1,59 @@
+{
+ "policy": "ctx_t04_s1",
+ "task": "order_state_machine",
+ "difficulty": 4,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 113.5,
+ "claude_in": 10897,
+ "claude_out": 7860,
+ "cost_usd": 0.0095,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "compile",
+   "gen_s": 25.7,
+   "build_s": 6.0,
+   "in": 637,
+   "out": 1230,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "L2",
+   "kind": "local",
+   "reason": "compile",
+   "gen_s": 27.1,
+   "build_s": 5.7,
+   "in": 2317,
+   "out": 1181,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 31.1,
+   "build_s": 18.0,
+   "in": 2,
+   "out": 7860,
+   "cache_read": 10895,
+   "cost_usd": 0.00946755,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

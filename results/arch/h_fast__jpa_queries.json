@@ -1,0 +1,29 @@
+{
+ "policy": "h_fast",
+ "task": "jpa_queries",
+ "difficulty": 3,
+ "resolved_at": "L1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 23.6,
+ "claude_in": 0,
+ "claude_out": 0,
+ "cost_usd": 0.0,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "ok",
+   "gen_s": 8.6,
+   "build_s": 14.9,
+   "in": 546,
+   "out": 395,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

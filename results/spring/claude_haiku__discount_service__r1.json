@@ -1,0 +1,38 @@
+{
+ "cand": "claude_haiku",
+ "task": "discount_service",
+ "difficulty": 1,
+ "run": 1,
+ "gen": {
+  "wall": 14.228087425231934,
+  "in_tokens": 2,
+  "out_tokens": 2263,
+  "tok_s": null,
+  "cache_read": 0,
+  "cache_create": 35004,
+  "cost_usd": 0.0081325,
+  "load_s": 0
+ },
+ "n_files": 1,
+ "eval": {
+  "compiled": true,
+  "tests_run": 18,
+  "tests_failed": 0,
+  "passed": true,
+  "score": 1.0,
+  "seconds": 8.97,
+  "log_tail": "",
+  "error_kind": "none"
+ },
+ "eval_v2": {
+  "compiled": true,
+  "tests_run": 18,
+  "tests_failed": 0,
+  "passed": true,
+  "score": 1.0,
+  "seconds": 8.97,
+  "log_tail": "",
+  "error_kind": "none"
+ },
+ "response": "```java\n// File: src/main/java/com/example/demo/service/DiscountService.java\npackage com.example.demo.service;\n\nimport org.springframework.stereotype.Service;\n\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.Locale;\n\n@Service\npublic class DiscountService {\n\n    private static final BigDecimal ONE = BigDecimal.ONE;\n    private static final BigDecimal ZERO = BigDecimal.ZERO;\n\n    private static final BigDecimal TIER_1000 = new BigDecimal(\"1000\");\n    private static final BigDecimal TIER_500 = new BigDecimal(\"500\");\n    private static final BigDecimal TIER_100 = new BigDecimal(\"100\");\n\n    private static final BigDecimal RATE_15 = new BigDecimal(\"0.15\");\n    private static final BigDecimal RATE_10 = new BigDecimal(\"0.10\");\n    private static final BigDecimal RATE_5 = new BigDecimal(\"0.05\");\n\n    private static final BigDecimal SAVE10_RATE = new BigDecimal(\"0.10\");\n    private static final BigDecimal FLAT20_AMOUNT = new BigDecimal(\"20.00\");\n\n    private enum Coupon {\n        SAVE10, FLAT20, FREESHIP\n    }\n\n    public BigDecimal calculateTotal(BigDecimal subtotal, String couponCode) {\n        if (subtotal == null || subtotal.signum() < 0) {\n            throw new IllegalArgumentException(\"subtotal must be non-null and non-negative\");\n        }\n\n        Coupon coupon = resolveCoupon(couponCode);\n\n        // Tier discount is based on the original subtotal.\n        BigDecimal amount = subtotal.multiply(ONE.subtract(tierRate(subtotal)));\n\n        // Coupon is applied after the tier discount.\n        if (coupon != null) {\n            switch (coupon) {\n                case SAVE10 -> amount = amount.multiply(ONE.subtract(SAVE10_RATE));\n                case FLAT20 -> {\n                    amount = amount.subtract(FLAT20_AMOUNT);\n                    if (amount.compareTo(ZERO) < 0) {\n                        amount = ZERO;\n                    }\n                }\n                case FREESHIP -> {\n                    // No effect on the amount.\n                }\n            }\n        }\n\n        return amount.setScale(2, RoundingMode.HALF_UP);\n    }\n\n    private static Coupon resolveCoupon(String couponCode) {\n        if (couponCode == null || couponCode.isBlank()) {\n            return null;\n        }\n        String normalized = couponCode.trim().toUpperCase(Locale.ROOT);\n        return switch (normalized) {\n            case \"SAVE10\" -> Coupon.SAVE10;\n            case \"FLAT20\" -> Coupon.FLAT20;\n            case \"FREESHIP\" -> Coupon.FREESHIP;\n            default -> throw new IllegalArgumentException(\"Unknown coupon code: \" + couponCode);\n        };\n    }\n\n    private static BigDecimal tierRate(BigDecimal subtotal) {\n        if (subtotal.compareTo(TIER_1000) >= 0) {\n            return RATE_15;\n        }\n        if (subtotal.compareTo(TIER_500) >= 0) {\n            return RATE_10;\n        }\n        if (subtotal.compareTo(TIER_100) >= 0) {\n            return RATE_5;\n        }\n        return ZERO;\n    }\n}\n```"
+}

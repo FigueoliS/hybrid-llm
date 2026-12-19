@@ -1,0 +1,44 @@
+{
+ "policy": "ctx_route",
+ "task": "cache_ttl_service",
+ "difficulty": 5,
+ "resolved_at": "C2",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 70.2,
+ "claude_in": 10899,
+ "claude_out": 12217,
+ "cost_usd": 0.1822,
+ "stages": [
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "test",
+   "gen_s": 36.3,
+   "build_s": 7.3,
+   "in": 2,
+   "out": 9089,
+   "cache_read": 10895,
+   "cost_usd": 0.00952165,
+   "compiled": true,
+   "score": 0.9,
+   "passed": false,
+   "error_kind": "test"
+  },
+  {
+   "stage": "C2",
+   "kind": "claude:sonnet",
+   "reason": "ok",
+   "gen_s": 19.7,
+   "build_s": 7.0,
+   "in": 2,
+   "out": 3128,
+   "cache_read": 0,
+   "cost_usd": 0.17267200000000002,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

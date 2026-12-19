@@ -1,0 +1,63 @@
+ctx_route    discount_service           15.8s score=1.00 cloud_out=    0 $0.0000  L1(ok)
+ctx_route    book_crud                  76.7s score=1.00 cloud_out= 3161 $0.0091  L1(compile) > L2(compile) > C1(ok)
+ctx_route    validation_advice          66.3s score=1.00 cloud_out= 1653 $0.0067  L1(compile) > L2(test) > C1(ok)
+ctx_route    bugfix_orders              93.6s score=1.00 cloud_out= 4112 $0.0077  L1(test) > L2(test) > C1(ok)
+ctx_route    jpa_queries                24.3s score=1.00 cloud_out=    0 $0.0000  L1(ok)
+ctx_route    event_sourcing_account     34.6s score=1.00 cloud_out= 6691 $0.0083  C1(ok)
+ctx_route    order_state_machine        50.7s score=1.00 cloud_out= 8381 $0.0092  C1(ok)
+ctx_route    pagination_search          48.0s score=1.00 cloud_out= 8072 $0.0091  C1(ok)
+ctx_route    rate_limiter               24.6s score=1.00 cloud_out= 3501 $0.0067  C1(ok)
+ctx_route    cache_ttl_service          70.2s score=1.00 cloud_out=12217 $0.1822  C1(test) > C2(ok)
+ctx_route    csv_import_service         45.3s score=1.00 cloud_out= 8343 $0.0092  C1(ok)
+ctx_route    inventory_concurrency      67.3s score=1.00 cloud_out=12720 $0.0113  C1(ok)
+ctx_t04_s1   discount_service           16.0s score=1.00 cloud_out=    0 $0.0000  L1(ok)
+ctx_t04_s1   book_crud                  66.3s score=1.00 cloud_out= 2108 $0.0065  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s1   validation_advice          56.2s score=1.00 cloud_out= 1799 $0.0063  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s1   bugfix_orders              66.6s score=1.00 cloud_out= 3864 $0.0074  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s1   jpa_queries                22.9s score=1.00 cloud_out=    0 $0.0000  L1(ok)
+ctx_t04_s1   event_sourcing_account    117.2s score=1.00 cloud_out= 6612 $0.0089  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s1   order_state_machine       113.5s score=1.00 cloud_out= 7860 $0.0095  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s1   pagination_search         142.0s score=1.00 cloud_out= 9426 $0.0105  L1(compile) > L2(test) > C1(ok)
+ctx_t04_s1   rate_limiter               77.7s score=1.00 cloud_out= 3770 $0.0075  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s1   cache_ttl_service         120.6s score=1.00 cloud_out=11271 $0.1458  L1(compile) > L2(compile) > C1(test) > C2(ok)
+ctx_t04_s1   csv_import_service        112.3s score=1.00 cloud_out= 7835 $0.0097  L1(compile) > L2(test) > C1(ok)
+ctx_t04_s1   inventory_concurrency      99.4s score=1.00 cloud_out= 9734 $0.0101  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s2   discount_service           21.2s score=1.00 cloud_out=    0 $0.0000  L1(ok)
+ctx_t04_s2   book_crud                  76.6s score=1.00 cloud_out= 2368 $0.0066  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s2   validation_advice          43.2s score=1.00 cloud_out=    0 $0.0000  L1(compile) > L2(ok)
+ctx_t04_s2   bugfix_orders              85.0s score=1.00 cloud_out= 4704 $0.0080  L1(compile) > L2(test) > C1(ok)
+ctx_t04_s2   jpa_queries                24.9s score=1.00 cloud_out=    0 $0.0000  L1(ok)
+ctx_t04_s2   event_sourcing_account    108.1s score=1.00 cloud_out= 6019 $0.0087  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s2   order_state_machine       123.2s score=1.00 cloud_out= 8201 $0.0097  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s2   pagination_search         119.9s score=1.00 cloud_out=13016 $0.0121  L1(compile) > L2(compile) > C1(ok)
+ctx_t04_s2   rate_limiter               79.9s score=1.00 cloud_out= 3043 $0.0070  L1(compile) > L2(compile) > C1(ok)
+Traceback (most recent call last):
+  File "/home/renan/hybrid-llm/spring/hybrid_arch.py", line 175, in <module>
+    main()
+    ~~~~^^
+  File "/home/renan/hybrid-llm/spring/hybrid_arch.py", line 165, in main
+    r = run_task(t, a)
+  File "/home/renan/hybrid-llm/spring/hybrid_arch.py", line 123, in run_task
+    g = gen_claude(model, p); g["aborted"] = None
+  File "/home/renan/hybrid-llm/spring/gen_bench.py", line 45, in gen_claude
+    p = subprocess.run(["claude", "-p", prompt, "--output-format", "json", "--model", model],
+                       capture_output=True, text=True, timeout=900, cwd=NEUTRAL_CWD)
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'claude'
+ctx_t04_s2   cache_ttl_service         126.2s score=1.00 cloud_out=12212 $0.0483  L1(compile) > L2(compile) > C1(test) > C2(ok)
+ctx_t04_s2   csv_import_service        113.4s score=1.00 cloud_out= 6620 $0.0090  L1(compile) > L2(test) > C1(ok)
+ctx_t04_s2   inventory_concurrency     107.6s score=1.00 cloud_out= 8822 $0.0100  L1(compile) > L2(compile) > C1(ok)

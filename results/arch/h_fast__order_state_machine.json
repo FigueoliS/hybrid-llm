@@ -1,0 +1,44 @@
+{
+ "policy": "h_fast",
+ "task": "order_state_machine",
+ "difficulty": 4,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 69.2,
+ "claude_in": 12492,
+ "claude_out": 7391,
+ "cost_usd": 0.0084,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "slow:budget>25.0s",
+   "gen_s": 25.0,
+   "build_s": 0,
+   "in": 0,
+   "out": 1213,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0,
+   "passed": false,
+   "error_kind": null
+  },
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 28.4,
+   "build_s": 15.8,
+   "in": 2,
+   "out": 7391,
+   "cache_read": 12490,
+   "cost_usd": 0.0083556,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "policy": "h_fast",
+ "task": "event_sourcing_account",
+ "difficulty": 4,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 48.3,
+ "claude_in": 35365,
+ "claude_out": 5518,
+ "cost_usd": 0.0031,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "compile",
+   "gen_s": 13.3,
+   "build_s": 4.6,
+   "in": 718,
+   "out": 626,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 22.7,
+   "build_s": 7.7,
+   "in": 2,
+   "out": 5518,
+   "cache_read": 35363,
+   "cost_usd": 0.0031128300000000005,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

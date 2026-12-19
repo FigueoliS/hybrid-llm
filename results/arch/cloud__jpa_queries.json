@@ -1,0 +1,29 @@
+{
+ "policy": "cloud",
+ "task": "jpa_queries",
+ "difficulty": 3,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 20.0,
+ "claude_in": 35152,
+ "claude_out": 1466,
+ "cost_usd": 0.0011,
+ "stages": [
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 7.8,
+   "build_s": 12.2,
+   "in": 2,
+   "out": 1466,
+   "cache_read": 35150,
+   "cost_usd": 0.0010847,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

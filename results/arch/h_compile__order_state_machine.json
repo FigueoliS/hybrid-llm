@@ -1,0 +1,29 @@
+{
+ "policy": "h_compile",
+ "task": "order_state_machine",
+ "difficulty": 4,
+ "resolved_at": "L1",
+ "final_score": 0.5714,
+ "final_passed": false,
+ "total_s": 43.6,
+ "claude_in": 0,
+ "claude_out": 0,
+ "cost_usd": 0.0,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "ok",
+   "gen_s": 26.5,
+   "build_s": 17.1,
+   "in": 637,
+   "out": 1271,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": true,
+   "score": 0.5714,
+   "passed": false,
+   "error_kind": "test"
+  }
+ ]
+}

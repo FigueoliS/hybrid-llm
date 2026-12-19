@@ -1,0 +1,49 @@
+{
+ "cand": "ollama_qwen3.5_9b",
+ "task": "bugfix_orders",
+ "difficulty": 3,
+ "run": 1,
+ "gen": {
+  "wall": 32.10097694396973,
+  "in_tokens": 1060,
+  "out_tokens": 624,
+  "tok_s": 20.7,
+  "cache_read": 0,
+  "cache_create": 0,
+  "cost_usd": 0.0,
+  "load_s": 0.671675695
+ },
+ "n_files": 0,
+ "eval": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0,
+  "seconds": 0,
+  "log_tail": "",
+  "error_kind": "no_files"
+ },
+ "response": "```java\npackage com.example.demo.order;\n\nimport java.util.List;\n\npublic record QuoteRequest(List<Line> lines) {\n    public record Line(String sku, int quantity) {}\n}\n```\n\n```java\npackage com.example.demo.order;\n\nimport java.math.BigDecimal;\n\npublic record QuoteResponse(BigDecimal subtotal, BigDecimal discount, BigDecimal total) {}\n```\n\n```java\npackage com.example.demo.order;\n\nimport jakarta.validation.ConstraintViolationException;\nimport jakarta.validation.Valid;\nimport jakarta.validation.constraints.Min;\nimport jakarta.validation.constraints.NotNull;\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/api/orders\")\npublic class OrderController {\n    private final OrderService service;\n\n    public OrderController(OrderService service) { this.service = service; }\n\n    @PostMapping(\"/quote\")\n    @ResponseStatus(HttpStatus.OK)\n    public QuoteResponse quote(@Valid @RequestBody(required = false) QuoteRequest request) {\n        if (request == null || request.lines() == null || request.lines().isEmpty()) {\n            throw new ConstraintViolationException(\"lines cannot be empty\", List.of());\n        }\n\n        for (QuoteRequest.Line line : request.lines()) {\n            if (line.sku() == null || line.sku().trim().isBlank()) {\n                throw new IllegalArgumentException(); // Triggers 400 Bad Request\n            }\n            if (line.quantity < 1) {\n                throw new ConstraintViolationException(\"quantity must be >= 1\", List.of());\n            }\n        }\n\n        return service.quote(request);\n    }\n}\n```\n\n```java\npackage com.example.demo.order;\n\nimport jakarta.validation.ConstraintViolationException;\nimport java.math.BigDecimal;\nimport java.util.List;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/api/orders\")\npublic class OrderController {\n    private final OrderService service;\n\n    public OrderController(OrderService service) { this.service = service; }\n\n    @PostMapping(\"/quote\")\n    @ResponseStatus(HttpStatus.OK)\n    public QuoteResponse quote(@Valid @RequestBody(required = false) QuoteRequest request) {\n        if (request == null || request.lines() == null || request.lines().isEmpty()) {\n            throw new ConstraintViolationException(\"lines cannot be empty\", List.of());\n        }\n\n        for (QuoteRequest.Line line : request.lines()) {\n            if (line.sku() == null || line.sku().trim().isBlank()) {\n                throw new IllegalArgumentException(); // Triggers 400 Bad Request\n            }\n            if (line.quantity < 1) {\n                throw new ConstraintViolationException(\"quantity must be >= 1\", List.of());\n            }\n        }\n\n        return service.quote(request);\n    }\n}\n```",
+ "n_files_v2": 3,
+ "eval_strict": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0,
+  "seconds": 0,
+  "log_tail": "",
+  "error_kind": "no_files"
+ },
+ "eval_v2": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 6.4,
+  "log_tail": "[ERROR] COMPILATION ERROR : \n[ERROR] /tmp/springeval_s4t311pw/p/src/main/java/com/example/demo/order/OrderController.java:[18,33] cannot find symbol\n  symbol:   class Valid\n  location: class com.example.demo.order.OrderController\n[ERROR] /tmp/springeval_s4t311pw/p/src/main/java/com/example/demo/order/OrderController.java:[20,19] incompatible types: no instance(s) of type variable(s) E exist so that java.util.List<E> conforms to java.util.Set<? extends jakarta.validation.ConstraintViolation<?>>\n[ERROR] /tmp/springeval_s4t311pw/p/src/main/java/com/example/demo/order/OrderController.java:[27,21] quantity has private access in com.example.demo.order.QuoteRequest.Line\n[ERROR] /tmp/springeval_s4t311pw/p/src/main/java/com/example/demo/order/OrderController.java:[28,23] incompatible types: no instance(s) of type variable(s) E exist so that java.util.List<E> conforms to java.util.Set<? extends jakarta.validation.ConstraintViolation<?>>\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project demo: Compilation failure: Compilation failure: \n[ERROR] /tmp/springeval_s4t311pw/p/src/main/java/com/example/demo/order/OrderController.java:[18,33] cannot find symbol\n[ERROR]   symbol:   class Valid\n[ERROR]   location: class com.example.demo.order.OrderController\n[ERROR] /tmp/springeval_s4t311pw/p/src/main/java/com/example/demo/order/OrderController.java:[20,19] incompatible types: no instance(s) of type variable(s) E exist so that java.util.List<E> conforms to java.util.Set<? extends jakarta.validation.ConstraintViolation<?>>\n[ERROR] /tmp/springeval_s4t311pw/p/src/main/java/com/example/demo/order/OrderController.java:[27,21] quantity has private access in com.example.demo.order.QuoteRequest.Line\n[ERROR] /tmp/springeval_s4t311pw/p/src/main/java/com/example/demo/order/OrderController.java:[28,23] incompatible types: no instance(s) of type variable(s) E exist so that java.util.List<E> conforms to java.util.Set<? extends jakarta.validation.ConstraintViolation<?>>\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ }
+}

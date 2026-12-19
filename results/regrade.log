@@ -1,0 +1,9 @@
+ollama_qwen3.5_4b__bugfix_orders__r1.json strict no_files -> test 0.0
+ollama_qwen3.5_4b__order_state_machine__r1.json strict compile -> compile 0.0
+ollama_qwen3.5_4b__validation_advice__r1.json strict compile -> no_files 0
+ollama_qwen3.5_9b__bugfix_orders__r1.json strict no_files -> compile 0.0
+ollama_qwen3.5_9b__order_state_machine__r1.json strict compile -> compile 0.0
+ollama_qwen3.5_9b__validation_advice__r1.json strict no_files -> compile 0.0
+ollama_qwen3_8b__bugfix_orders__r1.json strict no_files -> test 0.64
+ollama_qwen3_8b__validation_advice__r1.json strict no_files -> compile 0.0
+regraded 8

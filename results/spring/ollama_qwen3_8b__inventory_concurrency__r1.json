@@ -1,0 +1,39 @@
+{
+ "cand": "ollama_qwen3_8b",
+ "task": "inventory_concurrency",
+ "difficulty": 5,
+ "run": 1,
+ "gen": {
+  "wall": 12.948239088058472,
+  "in_tokens": 637,
+  "out_tokens": 594,
+  "tok_s": 50.5,
+  "cache_read": 0,
+  "cache_create": 0,
+  "cost_usd": 0.0,
+  "load_s": 0.466752043
+ },
+ "n_files": 4,
+ "eval": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 5.43,
+  "log_tail": "[ERROR] COMPILATION ERROR : \n[ERROR] /tmp/springeval_t91navm3/p/src/main/java/com/example/demo/inventory/StockService.java:[43,1] reached end of file while parsing\n[ERROR] /tmp/springeval_t91navm3/p/src/main/java/com/example/demo/inventory/StockService.java:[42,17] not a statement\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project demo: Compilation failure: Compilation failure: \n[ERROR] /tmp/springeval_t91navm3/p/src/main/java/com/example/demo/inventory/StockService.java:[43,1] reached end of file while parsing\n[ERROR] /tmp/springeval_t91navm3/p/src/main/java/com/example/demo/inventory/StockService.java:[42,17] not a statement\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ },
+ "response": "```java\n// File: src/main/java/com/example/demo/inventory/StockItem.java\npackage com.example.demo.inventory;\n\nimport jakarta.persistence.Entity;\nimport jakarta.persistence.GeneratedValue;\nimport jakarta.persistence.GenerationType;\nimport jakarta.persistence.Id;\nimport jakarta.persistence.Table;\n\n@Entity\n@Table(name = \"stock_item\")\npublic class StockItem {\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n    private String sku;\n    private int quantity;\n\n    public StockItem() {}\n\n    public StockItem(String sku, int quantity) {\n        this.sku = sku;\n        this.quantity = quantity;\n    }\n\n    public String getSku() {\n        return sku;\n    }\n\n    public int getQuantity() {\n        return quantity;\n    }\n\n    public void setQuantity(int quantity) {\n        this.quantity = quantity;\n    }\n}\n```\n\n```java\n// File: src/main/java/com/example/demo/inventory/StockItemRepository.java\npackage com.example.demo.inventory;\n\nimport com.example.demo.inventory.StockItem;\nimport org.springframework.data.jpa.repository.JpaRepository;\nimport org.springframework.stereotype.Repository;\n\nimport java.util.Optional;\n\n@Repository\npublic interface StockItemRepository extends JpaRepository<StockItem, Long> {\n    Optional<StockItem> findBySku(String sku);\n}\n```\n\n```java\n// File: src/main/java/com/example/demo/inventory/InsufficientStockException.java\npackage com.example.demo.inventory;\n\npublic class InsufficientStockException extends RuntimeException {\n    public InsufficientStockException(String message) {\n        super(message);\n    }\n}\n```\n\n```java\n// File: src/main/java/com/example/demo/inventory/StockService.java\npackage com.example.demo.inventory;\n\nimport com.example.demo.inventory.InsufficientStockException;\nimport com.example.demo.inventory.StockItem;\nimport com.example.demo.inventory.StockItemRepository;\nimport org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\nimport java.util.Optional;\n\n@Service\npublic class StockService {\n    private final StockItemRepository stockItemRepository;\n\n    public StockService(StockItemRepository stockItemRepository) {\n        this.stockItemRepository = stockItemRepository;\n    }\n\n    @Transactional\n    public void createItem(String sku, int quantity) {\n        if (sku == null || sku.trim().isEmpty()) {\n            throw new IllegalArgumentException(\"SKU must not be blank\");\n        }\n        if (quantity < 0) {\n            throw new IllegalArgumentException(\"Quantity must be >= 0\");\n        }\n\n        Optional<StockItem> existing = stockItemRepository.findBySku(sku);\n        if (existing.isPresent()) {\n            throw new IllegalArgumentException(\"SKU already exists\");\n        }\n\n        stockItemRepository.save(new StockItem(sku, quantity));\n    }\n\n    @Transactional(readOnly = true)\n    public int getQuantity(String sku) {\n        if (sku == null || sku.trim().isEmpty()) {\n            throw new IllegalArgumentException(\"SKU must not be blank\");\n        }\n\n        Optional<Stock\n```",
+ "n_files_v2": 4,
+ "eval_v2": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 5.43,
+  "log_tail": "[ERROR] COMPILATION ERROR : \n[ERROR] /tmp/springeval_t91navm3/p/src/main/java/com/example/demo/inventory/StockService.java:[43,1] reached end of file while parsing\n[ERROR] /tmp/springeval_t91navm3/p/src/main/java/com/example/demo/inventory/StockService.java:[42,17] not a statement\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project demo: Compilation failure: Compilation failure: \n[ERROR] /tmp/springeval_t91navm3/p/src/main/java/com/example/demo/inventory/StockService.java:[43,1] reached end of file while parsing\n[ERROR] /tmp/springeval_t91navm3/p/src/main/java/com/example/demo/inventory/StockService.java:[42,17] not a statement\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ }
+}

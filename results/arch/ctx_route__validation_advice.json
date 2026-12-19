@@ -1,0 +1,59 @@
+{
+ "policy": "ctx_route",
+ "task": "validation_advice",
+ "difficulty": 2,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 66.3,
+ "claude_in": 9005,
+ "claude_out": 1653,
+ "cost_usd": 0.0067,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "compile",
+   "gen_s": 12.0,
+   "build_s": 5.8,
+   "in": 752,
+   "out": 548,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "L2",
+   "kind": "local",
+   "reason": "test",
+   "gen_s": 12.2,
+   "build_s": 13.7,
+   "in": 1742,
+   "out": 548,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": true,
+   "score": 0.3333,
+   "passed": false,
+   "error_kind": "test"
+  },
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 9.1,
+   "build_s": 13.4,
+   "in": 2,
+   "out": 1653,
+   "cache_read": 9003,
+   "cost_usd": 0.00667633,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

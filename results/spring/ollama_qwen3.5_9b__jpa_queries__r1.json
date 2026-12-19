@@ -1,0 +1,39 @@
+{
+ "cand": "ollama_qwen3.5_9b",
+ "task": "jpa_queries",
+ "difficulty": 3,
+ "run": 1,
+ "gen": {
+  "wall": 19.982527256011963,
+  "in_tokens": 553,
+  "out_tokens": 326,
+  "tok_s": 18.0,
+  "cache_read": 0,
+  "cache_create": 0,
+  "cost_usd": 0.0,
+  "load_s": 0.757057023
+ },
+ "n_files": 1,
+ "eval": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 8.21,
+  "log_tail": "[ERROR] COMPILATION ERROR : \n[ERROR] /tmp/springeval_7_58o8ni/p/src/test/java/com/example/demo/repository/EmployeeRepositoryTest.java:[18,16] cannot find symbol\n  symbol:   class EmployeeRepository\n  location: class com.example.demo.repository.EmployeeRepositoryTest\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile (default-testCompile) on project demo: Compilation failure\n[ERROR] /tmp/springeval_7_58o8ni/p/src/test/java/com/example/demo/repository/EmployeeRepositoryTest.java:[18,16] cannot find symbol\n[ERROR]   symbol:   class EmployeeRepository\n[ERROR]   location: class com.example.demo.repository.EmployeeRepositoryTest\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ },
+ "response": "```java\n// File: src/main/java/com/example/demo/model/Employee.java\npackage com.example.demo.model;\n\nimport jakarta.persistence.*;\nimport java.math.BigDecimal;\n\n@Entity\n@Table(name = \"employees\")\npublic class Employee {\n\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    private String name;\n\n    private String department;\n\n    private BigDecimal salary;\n\n    private boolean active;\n\n    public Employee() {}\n\n    public Employee(String name, String department, BigDecimal salary, boolean active) {\n        this.name = name;\n        this.department = department;\n        this.salary = salary;\n        this.active = active;\n    }\n\n    public Long getId() {\n        return id;\n    }\n\n    public void setId(Long id) {\n        this.id = id;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public String getDepartment() {\n        return department;\n    }\n\n    public void setDepartment(String department) {\n        this.department = department;\n    }\n\n    public BigDecimal getSalary() {\n        return salary;\n    }\n\n    public void setSalary(BigDecimal salary) {\n        this.salary = salary;\n    }\n\n    public boolean isActive() {\n        return active;\n    }\n\n    public void setActive(boolean active) {\n        this.active = active;\n    }\n}\n```",
+ "n_files_v2": 1,
+ "eval_v2": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 8.21,
+  "log_tail": "[ERROR] COMPILATION ERROR : \n[ERROR] /tmp/springeval_7_58o8ni/p/src/test/java/com/example/demo/repository/EmployeeRepositoryTest.java:[18,16] cannot find symbol\n  symbol:   class EmployeeRepository\n  location: class com.example.demo.repository.EmployeeRepositoryTest\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile (default-testCompile) on project demo: Compilation failure\n[ERROR] /tmp/springeval_7_58o8ni/p/src/test/java/com/example/demo/repository/EmployeeRepositoryTest.java:[18,16] cannot find symbol\n[ERROR]   symbol:   class EmployeeRepository\n[ERROR]   location: class com.example.demo.repository.EmployeeRepositoryTest\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ }
+}

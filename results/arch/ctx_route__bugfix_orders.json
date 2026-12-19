@@ -1,0 +1,59 @@
+{
+ "policy": "ctx_route",
+ "task": "bugfix_orders",
+ "difficulty": 3,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 93.6,
+ "claude_in": 10897,
+ "claude_out": 4112,
+ "cost_usd": 0.0077,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "test",
+   "gen_s": 13.6,
+   "build_s": 13.3,
+   "in": 1000,
+   "out": 611,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": true,
+   "score": 0.6364,
+   "passed": false,
+   "error_kind": "test"
+  },
+  {
+   "stage": "L2",
+   "kind": "local",
+   "reason": "test",
+   "gen_s": 14.1,
+   "build_s": 18.6,
+   "in": 2419,
+   "out": 611,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": true,
+   "score": 0.6364,
+   "passed": false,
+   "error_kind": "test"
+  },
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 18.6,
+   "build_s": 15.3,
+   "in": 2,
+   "out": 4112,
+   "cache_read": 10895,
+   "cost_usd": 0.0076577500000000005,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

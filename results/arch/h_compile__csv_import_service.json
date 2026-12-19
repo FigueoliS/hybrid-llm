@@ -1,0 +1,44 @@
+{
+ "policy": "h_compile",
+ "task": "csv_import_service",
+ "difficulty": 5,
+ "resolved_at": "L2",
+ "final_score": 0.0,
+ "final_passed": false,
+ "total_s": 67.3,
+ "claude_in": 0,
+ "claude_out": 0,
+ "cost_usd": 0.0,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "compile",
+   "gen_s": 11.5,
+   "build_s": 4.7,
+   "in": 964,
+   "out": 512,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "L2",
+   "kind": "local",
+   "reason": "ok",
+   "gen_s": 34.4,
+   "build_s": 16.7,
+   "in": 1836,
+   "out": 1620,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": true,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "test"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "policy": "ctx_route",
+ "task": "rate_limiter",
+ "difficulty": 4,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 24.6,
+ "claude_in": 10897,
+ "claude_out": 3501,
+ "cost_usd": 0.0067,
+ "stages": [
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 16.4,
+   "build_s": 8.2,
+   "in": 2,
+   "out": 3501,
+   "cache_read": 10895,
+   "cost_usd": 0.00672145,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "cand": "ollama_qwen3.5_9b",
+ "task": "book_crud",
+ "difficulty": 2,
+ "run": 1,
+ "gen": {
+  "wall": 16.763469457626343,
+  "in_tokens": 542,
+  "out_tokens": 304,
+  "tok_s": 20.7,
+  "cache_read": 0,
+  "cache_create": 0,
+  "cost_usd": 0.0,
+  "load_s": 0.709505631
+ },
+ "n_files": 1,
+ "eval": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 5.19,
+  "log_tail": "[ERROR] COMPILATION ERROR : \n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[24,13] cannot find symbol\n  symbol:   class BigDecimal\n  location: class com.example.demo.model.Book\n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[53,12] cannot find symbol\n  symbol:   class BigDecimal\n  location: class com.example.demo.model.Book\n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[57,26] cannot find symbol\n  symbol:   class BigDecimal\n  location: class com.example.demo.model.Book\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project demo: Compilation failure: Compilation failure: \n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[24,13] cannot find symbol\n[ERROR]   symbol:   class BigDecimal\n[ERROR]   location: class com.example.demo.model.Book\n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[53,12] cannot find symbol\n[ERROR]   symbol:   class BigDecimal\n[ERROR]   location: class com.example.demo.model.Book\n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[57,26] cannot find symbol\n[ERROR]   symbol:   class BigDecimal\n[ERROR]   location: class com.example.demo.model.Book\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ },
+ "response": "```java\n// File: src/main/java/com/example/demo/model/Book.java\npackage com.example.demo.model;\n\nimport jakarta.persistence.*;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.NotNull;\nimport jakarta.validation.constraints.Positive;\n\n@Entity\n@Table(name = \"books\")\npublic class Book {\n\n    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n    private Long id;\n\n    @NotBlank(message = \"Title is required\")\n    private String title;\n\n    @NotBlank(message = \"Author is required\")\n    private String author;\n\n    @NotNull(message = \"Price is required\")\n    @Positive(message = \"Price must be positive\")\n    private BigDecimal price;\n\n    public Book() {\n    }\n\n    public Long getId() {\n        return id;\n    }\n\n    public void setId(Long id) {\n        this.id = id;\n    }\n\n    public String getTitle() {\n        return title;\n    }\n\n    public void setTitle(String title) {\n        this.title = title;\n    }\n\n    public String getAuthor() {\n        return author;\n    }\n\n    public void setAuthor(String author) {\n        this.author = author;\n    }\n\n    public BigDecimal getPrice() {\n        return price;\n    }\n\n    public void setPrice(BigDecimal price) {\n        this.price = price;\n    }\n}\n```",
+ "n_files_v2": 1,
+ "eval_v2": {
+  "compiled": false,
+  "tests_run": 0,
+  "tests_failed": 0,
+  "passed": false,
+  "score": 0.0,
+  "seconds": 5.19,
+  "log_tail": "[ERROR] COMPILATION ERROR : \n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[24,13] cannot find symbol\n  symbol:   class BigDecimal\n  location: class com.example.demo.model.Book\n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[53,12] cannot find symbol\n  symbol:   class BigDecimal\n  location: class com.example.demo.model.Book\n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[57,26] cannot find symbol\n  symbol:   class BigDecimal\n  location: class com.example.demo.model.Book\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project demo: Compilation failure: Compilation failure: \n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[24,13] cannot find symbol\n[ERROR]   symbol:   class BigDecimal\n[ERROR]   location: class com.example.demo.model.Book\n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[53,12] cannot find symbol\n[ERROR]   symbol:   class BigDecimal\n[ERROR]   location: class com.example.demo.model.Book\n[ERROR] /tmp/springeval_5yjxekil/p/src/main/java/com/example/demo/model/Book.java:[57,26] cannot find symbol\n[ERROR]   symbol:   class BigDecimal\n[ERROR]   location: class com.example.demo.model.Book\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+  "error_kind": "compile"
+ }
+}

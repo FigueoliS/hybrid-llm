@@ -1,0 +1,39 @@
+{
+ "cand": "ollama_qwen3_8b",
+ "task": "discount_service",
+ "difficulty": 1,
+ "run": 1,
+ "gen": {
+  "wall": 9.422200679779053,
+  "in_tokens": 492,
+  "out_tokens": 416,
+  "tok_s": 48.5,
+  "cache_read": 0,
+  "cache_create": 0,
+  "cost_usd": 0.0,
+  "load_s": 0.563746318
+ },
+ "n_files": 1,
+ "eval": {
+  "compiled": true,
+  "tests_run": 18,
+  "tests_failed": 0,
+  "passed": true,
+  "score": 1.0,
+  "seconds": 9.48,
+  "log_tail": "",
+  "error_kind": "none"
+ },
+ "response": "```java\n// File: src/main/java/com/example/demo/service/DiscountService.java\npackage com.example.demo.service;\n\nimport jakarta.validation.constraints.NotNull;\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\n\npublic class DiscountService {\n    public DiscountService() {\n    }\n\n    public BigDecimal calculateTotal(BigDecimal subtotal, String couponCode) {\n        if (subtotal == null || subtotal.compareTo(BigDecimal.ZERO) < 0) {\n            throw new IllegalArgumentException(\"Subtotal must be a positive value\");\n        }\n\n        BigDecimal tierDiscount = applyTierDiscount(subtotal);\n        BigDecimal discountedAmount = tierDiscount;\n\n        if (couponCode != null && !couponCode.trim().isEmpty()) {\n            String trimmedCoupon = couponCode.trim().toUpperCase();\n            switch (trimmedCoupon) {\n                case \"SAVE10\":\n                    discountedAmount = discountedAmount.multiply(BigDecimal.valueOf(0.90));\n                    break;\n                case \"FLAT20\":\n                    discountedAmount = discountedAmount.subtract(BigDecimal.valueOf(20.00));\n                    if (discountedAmount.compareTo(BigDecimal.ZERO) < 0) {\n                        discountedAmount = BigDecimal.ZERO;\n                    }\n                    break;\n                case \"FREESHIP\":\n                    // No effect\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Invalid coupon code: \" + couponCode);\n            }\n        }\n\n        return discountedAmount.setScale(2, RoundingMode.HALF_UP);\n    }\n\n    private BigDecimal applyTierDiscount(BigDecimal subtotal) {\n        BigDecimal tierDiscount = BigDecimal.ZERO;\n\n        if (subtotal.compareTo(BigDecimal.valueOf(1000)) >= 0) {\n            tierDiscount = subtotal.multiply(BigDecimal.valueOf(0.15));\n        } else if (subtotal.compareTo(BigDecimal.valueOf(500)) >= 0) {\n            tierDiscount = subtotal.multiply(BigDecimal.valueOf(0.10));\n        } else if (subtotal.compareTo(BigDecimal.valueOf(100)) >= 0) {\n            tierDiscount = subtotal.multiply(BigDecimal.valueOf(0.05));\n        }\n\n        return subtotal.subtract(tierDiscount);\n    }\n}\n```",
+ "n_files_v2": 1,
+ "eval_v2": {
+  "compiled": true,
+  "tests_run": 18,
+  "tests_failed": 0,
+  "passed": true,
+  "score": 1.0,
+  "seconds": 9.48,
+  "log_tail": "",
+  "error_kind": "none"
+ }
+}

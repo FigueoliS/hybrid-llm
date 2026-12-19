@@ -1,0 +1,59 @@
+{
+ "policy": "h_tests",
+ "task": "book_crud",
+ "difficulty": 2,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 67.3,
+ "claude_in": 34964,
+ "claude_out": 2440,
+ "cost_usd": 0.0016,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "compile",
+   "gen_s": 15.8,
+   "build_s": 4.6,
+   "in": 531,
+   "out": 771,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "L2",
+   "kind": "local",
+   "reason": "compile",
+   "gen_s": 17.0,
+   "build_s": 4.4,
+   "in": 1924,
+   "out": 771,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 11.3,
+   "build_s": 14.2,
+   "in": 2,
+   "out": 2440,
+   "cache_read": 34962,
+   "cost_usd": 0.00156982,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

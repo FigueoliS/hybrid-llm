@@ -1,0 +1,29 @@
+{
+ "policy": "cloud",
+ "task": "bugfix_orders",
+ "difficulty": 3,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 31.5,
+ "claude_in": 13204,
+ "claude_out": 4447,
+ "cost_usd": 0.0069,
+ "stages": [
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 19.3,
+   "build_s": 12.1,
+   "in": 2,
+   "out": 4447,
+   "cache_read": 13202,
+   "cost_usd": 0.00689072,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}

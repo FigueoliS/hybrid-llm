@@ -1,0 +1,59 @@
+{
+ "policy": "ctx_t04_s1",
+ "task": "csv_import_service",
+ "difficulty": 5,
+ "resolved_at": "C1",
+ "final_score": 1.0,
+ "final_passed": true,
+ "total_s": 112.3,
+ "claude_in": 10897,
+ "claude_out": 7835,
+ "cost_usd": 0.0097,
+ "stages": [
+  {
+   "stage": "L1",
+   "kind": "local",
+   "reason": "compile",
+   "gen_s": 9.9,
+   "build_s": 4.6,
+   "in": 964,
+   "out": 430,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": false,
+   "score": 0.0,
+   "passed": false,
+   "error_kind": "compile"
+  },
+  {
+   "stage": "L2",
+   "kind": "local",
+   "reason": "test",
+   "gen_s": 33.5,
+   "build_s": 16.7,
+   "in": 1754,
+   "out": 1569,
+   "cache_read": 0,
+   "cost_usd": 0.0,
+   "compiled": true,
+   "score": 0.1,
+   "passed": false,
+   "error_kind": "test"
+  },
+  {
+   "stage": "C1",
+   "kind": "claude:haiku",
+   "reason": "ok",
+   "gen_s": 31.4,
+   "build_s": 16.2,
+   "in": 2,
+   "out": 7835,
+   "cache_read": 10895,
+   "cost_usd": 0.00965745,
+   "compiled": true,
+   "score": 1.0,
+   "passed": true,
+   "error_kind": "none"
+  }
+ ]
+}
