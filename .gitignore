@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pid
+logs/
+**/target/
+.DS_Store
