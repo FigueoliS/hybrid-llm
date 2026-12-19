@@ -47,3 +47,7 @@ python3 spring/analyze_arch.py                          # gera results/arch_summ
 
 ## Commits
 Padrão do projeto: **git-cz** (Conventional Commits). Ver a skill `figueolis-git-commits` em `FigueoliS/skils-figueolis`.
+
+## Licença
+
+MIT, veja [LICENSE](LICENSE). Qualquer pessoa pode baixar, testar e reutilizar; alterações no `master` só entram por Pull Request aprovado pela organização.
